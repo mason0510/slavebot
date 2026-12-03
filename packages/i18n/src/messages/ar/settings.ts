@@ -11,6 +11,10 @@ export const messages = {
   "settings.appearance.theme.system": "النظام",
   "settings.appearance.theme.light": "فاتح",
   "settings.appearance.theme.dark": "داكن",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "نافذة شفافة",
   "settings.appearance.transparentWindow.description":
     "عرض سطح المكتب الضبابي خلف النافذة. تستخدم المواقع والقوائم حينها سمة التطبيق.",

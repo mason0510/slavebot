@@ -1,3 +1,7 @@
+import "@fontsource/oxanium/400.css";
+import "@fontsource/oxanium/500.css";
+import "@fontsource/oxanium/600.css";
+import "@fontsource/oxanium/700.css";
 import {
   type AppAppearancePreference,
   type AppThemePalette,
@@ -5,6 +9,8 @@ import {
   DEFAULT_TRANSPARENT_WINDOW,
   isAppAppearance,
   isAppThemePalette,
+  isBuiltinAppThemePaletteId,
+  listedThemePalettes,
   sameThemePalettes,
   selectedThemePalette,
 } from "@openbot/contracts/app-appearance";
@@ -60,7 +66,10 @@ export function useAppearanceChoice() {
   const theme = optimisticChoice<AppearanceSelectValue>(DEFAULT_APP_APPEARANCE, saveTheme);
   // Each event from main carries a new array. Kobalte rebuilds its list when the options change, and
   // then reports the selected value again, so an equal list must keep the same array.
-  const [palettes, setPalettes] = createSignal<AppThemePalette[]>([], { equals: sameThemePalettes });
+  // The four skins are always in the list. Main then adds any palette files.
+  const [palettes, setPalettes] = createSignal<AppThemePalette[]>(copyPalettes(listedThemePalettes([])), {
+    equals: sameThemePalettes,
+  });
   const transparentWindow = optimisticChoice<boolean>(DEFAULT_TRANSPARENT_WINDOW, (next) =>
     appPort()
       .setAppAppearancePreference({ transparentWindow: next })
@@ -87,6 +96,27 @@ export function useAppearanceChoice() {
     transparentWindow: transparentWindow.value,
     changeTransparentWindow: transparentWindow.change,
   };
+}
+
+function copyPalettes(palettes: readonly AppThemePalette[]): AppThemePalette[] {
+  return palettes.map((palette) => ({ ...palette, colors: { ...palette.colors } }));
+}
+
+/** One attribute. A second skin replaces this value, so two skin rules cannot match. */
+const SKIN_ATTRIBUTE = "data-openbot-skin";
+
+/**
+ * Puts the saved choice on the document. A built-in skin is the one `data-openbot-skin` value and
+ * the colors in `skins.css`. A palette file keeps the inline tokens. Anything else clears both, so
+ * the light sheet and the dark sheet are never both the active palette, and no extra layer is added.
+ */
+function applyDocumentTheme(preference: AppAppearancePreference): void {
+  const palette = selectedThemePalette(preference);
+  const skin = palette !== null && isBuiltinAppThemePaletteId(palette.id) ? palette.id : null;
+  const root = document.documentElement;
+  if (skin === null) root.removeAttribute(SKIN_ATTRIBUTE);
+  else root.setAttribute(SKIN_ATTRIBUTE, skin);
+  applyThemePalette(skin === null ? palette : null);
 }
 
 /** This window's copy of the choice, so the first paint after a launch has the saved colors. */
@@ -143,6 +173,7 @@ function cachePreference(preference: AppAppearancePreference): void {
  * Keeps a desktop window on the appearance that main keeps. The copy in browser storage gives the
  * first paint; main's value then replaces it. The Dynamic Island does not call this: it stays dark.
  * A selected theme palette gives the light or dark base, and its colors go over that base.
+ * A built-in skin sets one `data-openbot-skin` value. The next choice replaces that value.
  *
  * Only the main window passes `windowGlass`: main gives the macOS blur to that window alone, so in
  * another window a transparent page would show the desktop with no blur.
@@ -150,7 +181,7 @@ function cachePreference(preference: AppAppearancePreference): void {
 export function syncAppearance(options: { windowGlass?: boolean } = {}): void {
   let preference = cachedPreference();
   const scheme = syncColorScheme(() => selectedThemePalette(preference)?.scheme ?? preference.appearance);
-  applyThemePalette(selectedThemePalette(preference));
+  applyDocumentTheme(preference);
   const showGlass = () => {
     if (options.windowGlass)
       document.documentElement.toggleAttribute("data-openbot-window-glass", preference.transparentWindow);
@@ -160,7 +191,7 @@ export function syncAppearance(options: { windowGlass?: boolean } = {}): void {
     preference = next;
     cachePreference(next);
     scheme.refresh();
-    applyThemePalette(selectedThemePalette(next));
+    applyDocumentTheme(next);
     showGlass();
   };
   void appPort()

@@ -1,0 +1,43 @@
+/*
+ * The wash and the cream-glass blur sit on elements that already receive clicks.
+ * There is no extra layer. `pointer-events` stays as the component set it.
+ * The wash is a background image, so it cannot cover a control.
+ */
+
+:root[data-openbot-skin] :is(body, .app-frame) {
+  background-image: var(--openbot-skin-wash);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+:root[data-openbot-skin="lemonade"] .conversation-panel,
+:root[data-openbot-skin="solar-dusk"] .conversation-panel,
+:root[data-openbot-skin="catppuccin-latte"] .conversation-panel {
+  background-image: var(--openbot-skin-wash);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+:root[data-openbot-skin="softglass-pearl"] .conversation-panel {
+  background-color: color-mix(in srgb, var(--openbot-bg-canvas) 42%, transparent);
+  background-image: var(--openbot-skin-wash);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+:root[data-openbot-skin="softglass-pearl"] :is(.conversation-panel, .sidebar, .server-rail) {
+  backdrop-filter: blur(var(--openbot-skin-blur)) saturate(var(--openbot-skin-saturate));
+  -webkit-backdrop-filter: blur(var(--openbot-skin-blur)) saturate(var(--openbot-skin-saturate));
+}
+
+:root[data-openbot-skin="softglass-pearl"] :is(.sidebar, .server-rail) {
+  background-color: color-mix(in srgb, var(--openbot-bg-sidebar) 78%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-openbot-skin="softglass-pearl"] :is(.conversation-panel, .sidebar, .server-rail) {
+    background-color: var(--openbot-bg-canvas);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

@@ -1,4 +1,5 @@
 import { AGENT_MEMORY_CONTEXT_BUDGET_BYTES, essentialMemoryBytes } from "@openbot/contracts/agent-memory-context";
+import { type AppThemePalette, BUILTIN_APP_THEME_PALETTES } from "@openbot/contracts/app-appearance";
 import type {
   AcpRegistryEntry,
   AgentProviderRef,
@@ -481,7 +482,9 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     appearance: DEFAULT_APP_APPEARANCE,
     transparentWindow: DEFAULT_TRANSPARENT_WINDOW,
     palette: null,
-    palettes: [],
+    palettes: BUILTIN_APP_THEME_PALETTES.map(
+      (palette): AppThemePalette => ({ ...palette, colors: { ...palette.colors } }),
+    ),
   };
   const appearanceListeners = new Set<(preference: AppAppearancePreference) => void>();
   let interfaceSizePreference: AppInterfaceSizePreference = { percent: DEFAULT_APP_INTERFACE_SIZE };

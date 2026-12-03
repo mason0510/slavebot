@@ -3,6 +3,7 @@
 @import "tailwindcss";
 @import "@openbot/brand/tokens.css";
 @import "@openbot/brand/tokens-light.css";
+@import "@openbot/brand/skins.css";
 @import "@openbot/brand/logo.css";
 @import "@openbot/ui/styles.css";
 @import "@openbot/ui/features/account/otp-input.css";
@@ -19,6 +20,7 @@
 @import "./features/onboarding/onboarding.css";
 @import "@openbot/ui/features/agents/first-agent-setup.css";
 @import "./styles/app-shell.css";
+@import "./styles/skins.css";
 @import "@openbot/ui/features/sidebar/sidebar-views.css";
 @import "@openbot/ui/features/sidebar/sidebar-working-badge.css";
 @import "./features/account/account-update-island.css";

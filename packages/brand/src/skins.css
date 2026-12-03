@@ -1,0 +1,168 @@
+/*
+ * Built-in skins for the desktop app. Exactly one rule matches: the root has
+ * `data-openbot-skin` set to one id, or the attribute is absent. An absent attribute
+ * leaves tokens.css (and tokens-light.css, when the scheme is light) as the only palette.
+ *
+ * These rules change token values only. They do not add an element, a pseudo-element,
+ * or a layer that can cover the page. The renderer sets one attribute value, so two
+ * skins cannot match at the same time.
+ *
+ * The first block derives the steps that every light skin shares. Each skin then sets
+ * its own canvas, text, accent and wash. A later rule of the same weight wins, so a
+ * skin can replace a derived step.
+ */
+
+:root[data-openbot-skin] {
+  --openbot-bg-canvas-clear: color-mix(in srgb, var(--openbot-bg-canvas) 0%, transparent);
+  --openbot-bg-native-sidebar: var(--openbot-bg-sidebar);
+  --openbot-bg-sheet: #ffffff;
+  --openbot-bg-sheet-inset: var(--openbot-bg-frame);
+  --openbot-bg-grouped: #ffffff;
+  --openbot-bg-surface: #ffffff;
+  --openbot-bg-surface-raised: color-mix(in srgb, var(--openbot-bg-canvas) 35%, #ffffff);
+  --openbot-bg-control: #ffffff;
+  --openbot-bg-control-hover: color-mix(in srgb, var(--openbot-text-primary) 4%, #ffffff);
+  --openbot-bg-control-active: color-mix(in srgb, var(--openbot-text-primary) 8%, #ffffff);
+  --openbot-tabs-bar-bg: color-mix(in srgb, var(--openbot-bg-frame) 65%, var(--openbot-bg-canvas));
+  --openbot-tabs-pill-bg: #ffffff;
+  --openbot-marketplace-detail-bg: var(--openbot-bg-frame);
+  --openbot-bg-overlay: color-mix(in srgb, var(--openbot-bg-canvas) 92%, transparent);
+  --openbot-dialog-overlay: color-mix(in srgb, var(--openbot-text-primary) 12%, transparent);
+  --openbot-dialog-ring: color-mix(in srgb, var(--openbot-text-primary) 10%, transparent);
+  --openbot-bg-glass: color-mix(in srgb, #ffffff 76%, transparent);
+  --openbot-scroll-edge-overlay: color-mix(in srgb, var(--openbot-bg-canvas) 72%, transparent);
+  --openbot-border: color-mix(in srgb, var(--openbot-text-primary) 10%, transparent);
+  --openbot-border-strong: color-mix(in srgb, var(--openbot-text-primary) 16%, transparent);
+  --openbot-border-grouped: color-mix(in srgb, var(--openbot-text-primary) 12%, var(--openbot-bg-canvas));
+  --openbot-image-outline: color-mix(in srgb, var(--openbot-text-primary) 12%, transparent);
+  --openbot-hover: color-mix(in srgb, var(--openbot-text-primary) 5%, transparent);
+  --openbot-text-secondary: color-mix(in srgb, var(--openbot-text-primary) 72%, var(--openbot-text-muted));
+  --openbot-text-dim: color-mix(in srgb, var(--openbot-text-muted) 70%, var(--openbot-bg-canvas));
+  --openbot-text-placeholder: var(--openbot-text-muted);
+  --openbot-text-readable: var(--openbot-text-muted);
+  --openbot-text-grouped-secondary: var(--openbot-text-muted);
+  --openbot-settings-text-muted: var(--openbot-text-muted);
+  --openbot-surface-light: var(--openbot-accent);
+  --openbot-text-on-light: var(--openbot-text-on-accent);
+  --openbot-text-muted-on-light: color-mix(in srgb, var(--openbot-text-on-accent) 64%, transparent);
+  --openbot-text-dim-on-light: color-mix(in srgb, var(--openbot-text-on-accent) 40%, transparent);
+  --openbot-border-on-light: color-mix(in srgb, var(--openbot-text-on-accent) 16%, transparent);
+  --openbot-accent-hover: color-mix(in srgb, var(--openbot-accent) 86%, #000000);
+  --openbot-accent-text: var(--openbot-accent);
+  --openbot-accent-soft: color-mix(in srgb, var(--openbot-accent) 16%, transparent);
+  --openbot-accent-strong: color-mix(in srgb, var(--openbot-accent) 32%, transparent);
+  --openbot-success-text: var(--openbot-success);
+  --openbot-success-soft: color-mix(in srgb, var(--openbot-success) 14%, transparent);
+  --openbot-success-wash: color-mix(in srgb, var(--openbot-success) 6%, transparent);
+  --openbot-warning-text: var(--openbot-warning);
+  --openbot-warning-soft: color-mix(in srgb, var(--openbot-warning) 14%, transparent);
+  --openbot-danger-hover: color-mix(in srgb, var(--openbot-danger) 86%, #000000);
+  --openbot-danger-text: var(--openbot-danger);
+  --openbot-danger-soft: color-mix(in srgb, var(--openbot-danger) 14%, transparent);
+  --openbot-danger-soft-hover: color-mix(in srgb, var(--openbot-danger) 22%, transparent);
+  --openbot-danger-focus: color-mix(in srgb, var(--openbot-danger) 36%, transparent);
+  --openbot-danger-border: color-mix(in srgb, var(--openbot-danger) 45%, transparent);
+  --openbot-skin-wash: none;
+  --openbot-skin-blur: 0px;
+  --openbot-skin-saturate: 1;
+}
+
+/* daisyUI lemonade. Canvas base-100, rail toward base-200, primary green. */
+:root[data-openbot-skin="lemonade"] {
+  color-scheme: light;
+  --openbot-bg-canvas: #f8fdef;
+  --openbot-bg-frame: #e1e6d9;
+  --openbot-bg-sidebar: #e4ecd4;
+  --openbot-text-primary: #151614;
+  --openbot-text-muted: #5c6154;
+  --openbot-accent: #419400;
+  --openbot-text-on-accent: #f4ffe4;
+  --openbot-success: #2f7a16;
+  --openbot-warning: #8a6a00;
+  --openbot-danger: #c2412d;
+  --openbot-skin-wash:
+    radial-gradient(1200px 500px at 20% -10%, color-mix(in srgb, #419400 22%, #f8fdef), transparent 60%),
+    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, #edd000 55%, #f8fdef), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, #edd000 28%, #f8fdef), #f8fdef 32%);
+}
+
+/* shadcn Solar Dusk. Warm canvas, amber accent, Oxanium for the interface text. */
+:root[data-openbot-skin="solar-dusk"] {
+  color-scheme: light;
+  --openbot-font-sans:
+    "Oxanium", "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --openbot-bg-canvas: #fdf3eb;
+  --openbot-bg-frame: #f3e4d6;
+  --openbot-bg-sidebar: #fbfaf9;
+  --openbot-text-primary: #0c0a09;
+  --openbot-text-muted: #7c6d67;
+  --openbot-accent: #bb4d00;
+  --openbot-text-on-accent: #fffbeb;
+  --openbot-success: #1e6626;
+  --openbot-warning: #bb7400;
+  --openbot-danger: #e7000b;
+  --openbot-skin-wash:
+    radial-gradient(1100px 520px at 8% -8%, color-mix(in srgb, #ffb86a 70%, transparent), transparent 58%),
+    radial-gradient(900px 480px at 100% 0%, color-mix(in srgb, #e17100 28%, transparent), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, #ffb86a 22%, #ffffff), #fdf3eb 34%);
+}
+
+/* Catppuccin Latte. Official hex palette. Mauve is the accent, as in the review shell. */
+:root[data-openbot-skin="catppuccin-latte"] {
+  color-scheme: light;
+  --openbot-bg-canvas: #eff1f5;
+  --openbot-bg-frame: #dce0e8;
+  --openbot-bg-sidebar: #e6e9ef;
+  --openbot-text-primary: #4c4f69;
+  --openbot-text-muted: #6c6f85;
+  --openbot-accent: #8839ef;
+  --openbot-text-on-accent: #eff1f5;
+  --openbot-success: #40a02b;
+  --openbot-warning: #df8e1d;
+  --openbot-danger: #d20f39;
+  --openbot-border-grouped: #ccd0da;
+  --openbot-skin-wash:
+    radial-gradient(1100px 520px at 6% -10%, color-mix(in srgb, #7287fd 22%, #ffffff), transparent 58%),
+    radial-gradient(900px 480px at 100% 0%, color-mix(in srgb, #dc8a78 20%, #ffffff), transparent 55%),
+    linear-gradient(180deg, color-mix(in srgb, #7287fd 12%, #eff1f5), #eff1f5 32%);
+}
+
+/*
+ * Softglass Pearl Soft. Cream #fff7f2, rose #f43f5e, glass blur 16px.
+ * Surfaces stay translucent so the wash behind them can show through.
+ */
+:root[data-openbot-skin="softglass-pearl"] {
+  color-scheme: light;
+  --openbot-bg-canvas: #fff7f2;
+  --openbot-bg-frame: #fff1e8;
+  --openbot-bg-sidebar: #fffdf8;
+  --openbot-bg-sheet: rgba(255, 253, 250, 0.94);
+  --openbot-bg-grouped: rgba(255, 253, 250, 0.94);
+  --openbot-bg-surface: rgba(255, 255, 255, 0.68);
+  --openbot-bg-surface-raised: rgba(255, 255, 255, 0.8);
+  --openbot-bg-control: rgba(255, 255, 255, 0.68);
+  --openbot-bg-control-hover: rgba(255, 255, 255, 0.84);
+  --openbot-bg-control-active: rgba(255, 247, 242, 0.94);
+  --openbot-tabs-pill-bg: rgba(255, 255, 255, 0.8);
+  --openbot-bg-glass: rgba(255, 255, 255, 0.5);
+  --openbot-glass-surface: rgba(255, 255, 255, 0.5);
+  --openbot-glass-border: rgba(255, 255, 255, 0.62);
+  --openbot-glass-highlight: rgba(255, 255, 255, 0.8);
+  --openbot-text-primary: #292524;
+  --openbot-text-muted: #78716c;
+  --openbot-text-secondary: #57534e;
+  --openbot-accent: #f43f5e;
+  --openbot-accent-hover: #e11d48;
+  --openbot-text-on-accent: #ffffff;
+  --openbot-success: #16a34a;
+  --openbot-warning: #d97706;
+  --openbot-danger: #e11d48;
+  --openbot-skin-blur: 16px;
+  --openbot-skin-saturate: 1.3;
+  --openbot-skin-wash:
+    radial-gradient(1000px 520px at 0% 0%, rgba(253, 186, 116, 0.35), transparent 55%),
+    radial-gradient(900px 480px at 100% 10%, rgba(186, 230, 253, 0.4), transparent 50%),
+    radial-gradient(700px 400px at 50% 100%, rgba(251, 207, 232, 0.35), transparent 55%),
+    linear-gradient(165deg, #fffaf5 0%, #fff7f2 40%, #f0f9ff 100%);
+}

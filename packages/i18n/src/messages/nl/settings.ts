@@ -11,6 +11,10 @@ export const messages = {
   "settings.appearance.theme.system": "Systeem",
   "settings.appearance.theme.light": "Licht",
   "settings.appearance.theme.dark": "Donker",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "Transparant venster",
   "settings.appearance.transparentWindow.description":
     "Toon het vervaagde bureaublad achter het venster. Websites en menu’s gebruiken dan het thema van de app.",

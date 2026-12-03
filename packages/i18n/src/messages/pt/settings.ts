@@ -11,6 +11,10 @@ export const messages = {
   "settings.appearance.theme.system": "Sistema",
   "settings.appearance.theme.light": "Claro",
   "settings.appearance.theme.dark": "Escuro",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "Janela transparente",
   "settings.appearance.transparentWindow.description":
     "Mostra a área de trabalho desfocada atrás da janela. Sites e menus passam a usar o tema do app.",

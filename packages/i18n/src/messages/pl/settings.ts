@@ -11,6 +11,10 @@ export const messages = {
   "settings.appearance.theme.system": "Systemowy",
   "settings.appearance.theme.light": "Jasny",
   "settings.appearance.theme.dark": "Ciemny",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "Przezroczyste okno",
   "settings.appearance.transparentWindow.description":
     "Pokazuj rozmyty pulpit za oknem. Strony i menu używają wtedy motywu aplikacji.",

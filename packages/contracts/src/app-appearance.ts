@@ -61,6 +61,106 @@ export interface AppThemePalette {
   colors: Record<AppThemePaletteColor, string>;
 }
 
+/**
+ * Built-in skins. The ids are saved as written. Add one, never rename one: a renamed id reads
+ * back as no skin, and the window shows the saved light, dark or system choice.
+ *
+ * These skins are not palette files. A new install does not select one. The names are the
+ * product names. Settings translates them; this text is the fallback.
+ */
+export const BUILTIN_APP_THEME_PALETTE_IDS = ["lemonade", "solar-dusk", "catppuccin-latte", "softglass-pearl"] as const;
+
+export type BuiltinAppThemePaletteId = (typeof BUILTIN_APP_THEME_PALETTE_IDS)[number];
+
+export function isBuiltinAppThemePaletteId(value: string): value is BuiltinAppThemePaletteId {
+  return BUILTIN_APP_THEME_PALETTE_IDS.some((id) => id === value);
+}
+
+/** The canvas is the window color before the page paints. It matches `skins.css`. */
+export const BUILTIN_APP_THEME_PALETTES: readonly AppThemePalette[] = [
+  {
+    id: "lemonade",
+    name: "阳光柠檬",
+    scheme: "light",
+    colors: {
+      canvas: "#f8fdef",
+      frame: "#e1e6d9",
+      sidebar: "#e4ecd4",
+      surface: "#ffffff",
+      text: "#151614",
+      textMuted: "#5c6154",
+      border: "#cbcfc3",
+      accent: "#419400",
+      accentForeground: "#f4ffe4",
+      success: "#2f7a16",
+      warning: "#8a6a00",
+      danger: "#c2412d",
+    },
+  },
+  {
+    id: "solar-dusk",
+    name: "日落暖色",
+    scheme: "light",
+    colors: {
+      canvas: "#fdf3eb",
+      frame: "#f3e4d6",
+      sidebar: "#fbfaf9",
+      surface: "#ffffff",
+      text: "#0c0a09",
+      textMuted: "#7c6d67",
+      border: "#e8e4e3",
+      accent: "#bb4d00",
+      accentForeground: "#fffbeb",
+      success: "#1e6626",
+      warning: "#bb7400",
+      danger: "#e7000b",
+    },
+  },
+  {
+    id: "catppuccin-latte",
+    name: "拿铁粉彩",
+    scheme: "light",
+    colors: {
+      canvas: "#eff1f5",
+      frame: "#dce0e8",
+      sidebar: "#e6e9ef",
+      surface: "#ffffff",
+      text: "#4c4f69",
+      textMuted: "#6c6f85",
+      border: "#ccd0da",
+      accent: "#8839ef",
+      accentForeground: "#eff1f5",
+      success: "#40a02b",
+      warning: "#df8e1d",
+      danger: "#d20f39",
+    },
+  },
+  {
+    id: "softglass-pearl",
+    name: "奶油玻璃",
+    scheme: "light",
+    colors: {
+      canvas: "#fff7f2",
+      frame: "#fff1e8",
+      sidebar: "#fffdf8",
+      surface: "#fffdfa",
+      text: "#292524",
+      textMuted: "#78716c",
+      border: "#e7ddd6",
+      accent: "#f43f5e",
+      accentForeground: "#ffffff",
+      success: "#16a34a",
+      warning: "#d97706",
+      danger: "#e11d48",
+    },
+  },
+];
+
+/** Built-in skins first, then palette files. A file with a built-in id does not replace that skin. */
+export function listedThemePalettes(files: readonly AppThemePalette[]): AppThemePalette[] {
+  return [...BUILTIN_APP_THEME_PALETTES, ...files.filter((palette) => !isBuiltinAppThemePaletteId(palette.id))];
+}
+
 /** The preference as it is stored and as it crosses IPC. */
 export interface AppAppearancePreference {
   appearance: AppAppearance;

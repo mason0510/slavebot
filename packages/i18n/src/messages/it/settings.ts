@@ -11,6 +11,10 @@ export const messages = {
   "settings.appearance.theme.system": "Sistema",
   "settings.appearance.theme.light": "Chiaro",
   "settings.appearance.theme.dark": "Scuro",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "Finestra trasparente",
   "settings.appearance.transparentWindow.description":
     "Mostra la scrivania sfocata dietro la finestra. Siti e menu usano allora il tema dell’app.",

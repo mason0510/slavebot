@@ -50,6 +50,11 @@
   --openbot-dialog-overlay: rgba(0, 0, 0, 0.1);
   --openbot-dialog-ring: rgba(255, 255, 255, 0.1);
   --openbot-bg-glass: rgba(33, 33, 33, 0.76);
+  /* A built-in skin paints this wash on the same surfaces. `none` leaves the flat canvas. */
+  --openbot-skin-wash: none;
+  /* Cream glass uses a real blur. Other themes keep 0, so they add no filter. */
+  --openbot-skin-blur: 0px;
+  --openbot-skin-saturate: 1;
 
   /* Translucent glass surfaces: the landing page, and the browser dock and previews of the desktop. */
   --openbot-glass-surface: rgba(255, 255, 255, 0.07);

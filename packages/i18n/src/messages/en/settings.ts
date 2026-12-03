@@ -12,6 +12,11 @@ export const messages = defineMessages("settings", {
   "settings.appearance.theme.system": "System",
   "settings.appearance.theme.light": "Light",
   "settings.appearance.theme.dark": "Dark",
+  // The four skin names stay in Chinese. They are the product names.
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "Transparent window",
   "settings.appearance.transparentWindow.description":
     "Show the blurred desktop behind the window. Websites and menus then use the app theme.",
