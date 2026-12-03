@@ -1,4 +1,10 @@
-import { APP_APPEARANCES, type AppAppearance, isAppAppearance } from "@openbot/contracts/app-appearance";
+import {
+  APP_APPEARANCES,
+  type AppAppearance,
+  type BuiltinAppThemePaletteId,
+  isAppAppearance,
+  isBuiltinAppThemePaletteId,
+} from "@openbot/contracts/app-appearance";
 import type { AppTextKey } from "@openbot/i18n";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@openbot/ui";
 import type { JSX } from "@solidjs/web";
@@ -41,6 +47,13 @@ const APPEARANCE_KEYS = {
   dark: "settings.appearance.theme.dark",
 } as const satisfies Record<AppAppearance, AppTextKey>;
 
+const SKIN_KEYS = {
+  lemonade: "settings.appearance.theme.lemonade",
+  "solar-dusk": "settings.appearance.theme.solarDusk",
+  "catppuccin-latte": "settings.appearance.theme.catppuccinLatte",
+  "softglass-pearl": "settings.appearance.theme.softglassPearl",
+} as const satisfies Record<BuiltinAppThemePaletteId, AppTextKey>;
+
 function sameValues(before: readonly AppearanceSelectValue[], after: readonly AppearanceSelectValue[]): boolean {
   return before.length === after.length && before.every((value, index) => value === after[index]);
 }
@@ -76,6 +89,7 @@ export function AppearanceSelect(props: AppearanceSelectProps): JSX.Element {
     if (value === undefined) return "";
     if (isAppAppearance(value)) return t(APPEARANCE_KEYS[value]);
     const id = paletteOfSelectValue(value);
+    if (id !== null && isBuiltinAppThemePaletteId(id)) return t(SKIN_KEYS[id]);
     return props.palettes?.find((palette) => palette.id === id)?.name ?? "";
   };
 

@@ -11,6 +11,10 @@ export const messages = {
   "settings.appearance.theme.system": "시스템",
   "settings.appearance.theme.light": "라이트",
   "settings.appearance.theme.dark": "다크",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "투명 창",
   "settings.appearance.transparentWindow.description":
     "창 뒤에 흐릿한 바탕화면을 표시해요. 웹사이트와 메뉴도 앱 테마를 사용해요.",

@@ -11,6 +11,10 @@ export const messages = {
   "settings.appearance.theme.system": "Системная",
   "settings.appearance.theme.light": "Светлая",
   "settings.appearance.theme.dark": "Тёмная",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "Прозрачное окно",
   "settings.appearance.transparentWindow.description":
     "Показывать размытый рабочий стол за окном. Сайты и меню тогда используют тему приложения.",

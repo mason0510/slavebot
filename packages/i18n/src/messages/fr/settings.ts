@@ -14,6 +14,10 @@ export const messages = {
   "settings.appearance.theme.system": "Système",
   "settings.appearance.theme.light": "Clair",
   "settings.appearance.theme.dark": "Sombre",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "Fenêtre transparente",
   "settings.appearance.transparentWindow.description":
     "Affiche le bureau flouté derrière la fenêtre. Les sites et les menus suivent alors le thème de l’app.",

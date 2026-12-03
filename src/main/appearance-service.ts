@@ -5,6 +5,8 @@ import {
   DEFAULT_TRANSPARENT_WINDOW,
   isAppAppearance,
   isAppThemePaletteId,
+  isBuiltinAppThemePaletteId,
+  listedThemePalettes,
   type SetAppAppearancePreferenceInput,
   sameThemePalettes,
 } from "@openbot/contracts/ipc";
@@ -95,13 +97,15 @@ export class AppearanceService {
   }
 
   get preference(): AppAppearancePreference {
+    // Built-in skins are always listed. They are not files, so a new install does not select one.
+    const palettes = listedThemePalettes(this.#palettes);
     const wanted = this.#preference.palette;
-    const palette = this.#palettes.some((item) => item.id === wanted) ? wanted : null;
+    const palette = palettes.some((item) => item.id === wanted) ? wanted : null;
     return {
       appearance: this.#preference.appearance,
       transparentWindow: this.#supportsTransparentWindow && this.#preference.transparentWindow,
       palette,
-      palettes: this.#palettes.map((item) => ({ ...item, colors: { ...item.colors } })),
+      palettes: palettes.map((item) => ({ ...item, colors: { ...item.colors } })),
     };
   }
 
@@ -180,14 +184,17 @@ export class AppearanceService {
   }
 
   /**
-   * While no theme is chosen, the palette that shows stays until its file goes. Then the first palette
-   * shows. Settings shows it as selected, so a click on it is no change and cannot fix it.
+   * While no theme is chosen, the palette file that shows stays until that file goes. Then the first
+   * file shows. Settings shows it as selected, so a click on it is no change and cannot fix it.
+   * A built-in skin is not a file. This never selects one, so the first start stays on the saved
+   * appearance. That appearance is Dark when nothing is saved.
    */
   #showFirstPalette(): void {
     if (this.#preference.themeChosen) return;
+    const files = this.#palettes.filter((item) => !isBuiltinAppThemePaletteId(item.id));
     const shown = this.#preference.palette;
-    if (this.#palettes.some((item) => item.id === shown)) return;
-    this.#preference = { ...this.#preference, palette: this.#palettes[0]?.id ?? null };
+    if (files.some((item) => item.id === shown)) return;
+    this.#preference = { ...this.#preference, palette: files[0]?.id ?? null };
   }
 
   #notify(): void {

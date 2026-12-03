@@ -11,6 +11,10 @@ export const messages = {
   "settings.appearance.theme.system": "System",
   "settings.appearance.theme.light": "Hell",
   "settings.appearance.theme.dark": "Dunkel",
+  "settings.appearance.theme.lemonade": "阳光柠檬",
+  "settings.appearance.theme.solarDusk": "日落暖色",
+  "settings.appearance.theme.catppuccinLatte": "拿铁粉彩",
+  "settings.appearance.theme.softglassPearl": "奶油玻璃",
   "settings.appearance.transparentWindow.title": "Transparentes Fenster",
   "settings.appearance.transparentWindow.description":
     "Zeigt den unscharfen Schreibtisch hinter dem Fenster. Websites und Menüs nutzen dann das App-Design.",
